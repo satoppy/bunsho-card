@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「文章カード」は、日記のひとことやメッセージ、用意された質問を好きな背景にのせて画像にできるツールです。カードは画像として保存したり、コピーしてSNSに貼り付けたりできます。">
+  <meta name="theme-color" content="#ffffff">
+  <title>文章カード｜好きな背景に文章をのせて画像に</title>
+  <link rel="canonical" href="https://card.satoppy.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="文章カード">
+  <meta property="og:title" content="文章カード｜好きな背景に文章をのせて画像に">
+  <meta property="og:description" content="「文章カード」は、日記のひとことやメッセージ、用意された質問を好きな背景にのせて画像にできるツールです。カードは画像として保存したり、コピーしてSNSに貼り付けたりできます。">
+  <meta property="og:url" content="https://card.satoppy.com/">
+  <meta property="og:image" content="https://card.satoppy.com/images/ogp.png?v=20261208-card">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1032">
+  <meta property="og:image:height" content="516">
+  <meta property="og:image:alt" content="白い雲に「文章カード」「好きな背景に、あなたの文章をのせて」と書かれ、右下におばけが描かれている。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="images/512x512.png">
+  <link rel="icon" href="images/16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="images/32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="images/64x64.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="images/512x512.png" type="image/png" sizes="512x512">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="font-stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261208-card-3">
+  <script src="main.js?v=20261208-card" type="module"></script>
+</head>
+<body id="top">
+  <a href="#topic" class="skip-link">文章の入力へ</a>
+  <aside class="desktop-side desktop-side--left" aria-label="文章カードについて">
+    <div class="side-content">
+      <div class="side-logo"><img class="logo-carrot" src="images/carrot.png" alt="" width="128" height="148"><span>文章カード</span></div>
+      <p class="side-description"><span class="side-description-full">日記のひとことや伝えたい言葉を、好みの背景で画像にできます。<br>カードは画像として保存したり、コピーしてSNSに貼り付けます。</span><span class="side-description-short">好きな背景に文章をのせて、SNSで共有できます。</span></p>
+
+    </div>
+  </aside>
+
+  <main class="page">
+    <h1 class="visually-hidden">文章カード</h1>
+    <div class="mascot-greeting">
+      <img class="greeting-mascot" src="images/usako.png" alt="ウサ子" width="128" height="146">
+      <p class="greeting-bubble"><span>今日は何を書く？</span><img class="greeting-cup" src="images/cup.png?v=20261014-2" alt="" width="88" height="96"></p>
+      <img class="greeting-soil" src="images/carrot2.png" alt="" width="128" height="141">
+    </div>
+
+    <noscript><p class="notice">画像を作るには、ブラウザーのJavaScriptを有効にしてください。</p></noscript>
+    <section class="workspace" aria-label="文章カードを作る">
+      <section class="preview-panel" aria-label="完成画像">
+        <div class="preview-mat" id="preview-mat" aria-busy="true">
+          <img id="preview" width="1032" height="516" alt="画像を準備しています" hidden>
+          <p class="preview-placeholder" id="preview-placeholder">カードを準備しています…</p>
+        </div>
+        <div class="save-panel" aria-label="画像の保存">
+          <div class="output-actions">
+            <button type="button" id="copy" class="button primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><span>クリップボードに<wbr><span class="keep-together">コピー</span></span></button>
+            <button type="button" id="download" class="button secondary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span class="download-label">画像を<wbr>保存</span></button>
+          </div>
+          <p class="output-help" id="output-help" hidden></p>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <div class="recovery" id="recovery" hidden>
+            <button type="button" id="retry" class="text-button">もう一度読み込む</button>
+            <button type="button" id="fallback" class="text-button">標準フォントでつくる</button>
+          </div>
+        </div>
+        <details class="stamp-panel" id="stamp-panel">
+          <summary>気持ちスタンプ</summary>
+          <div class="stamp-content">
+            <p class="stamp-help" id="stamp-help">言葉にしきれない気持ちを、スタンプで添えて</p>
+            <label class="stamp-series-picker" id="stamp-series-picker" hidden>スタンプの種類
+              <select id="stamp-series-select"></select>
+            </label>
+            <section class="stamp-series" id="stamp-series-usaa" aria-labelledby="stamp-series-usaa-title">
+              <p class="stamp-series-heading"><span class="stamp-series-title" id="stamp-series-usaa-title">ウサ子スタンプ</span><span>タップしてコピー</span></p>
+              <div class="stamp-list" role="group" aria-label="ウサ子スタンプを選ぶ" aria-describedby="stamp-help">
+                <button type="button" class="stamp-button" aria-label="スタンプ1をコピー"><img src="images/stamp/01_ウサ子.png" alt="目を輝かせたウサ子のスタンプ" width="1032" height="516" loading="lazy" decoding="async"></button>
+                <button type="button" class="stamp-button" aria-label="スタンプ2をコピー"><img src="images/stamp/02_ウサ子.png" alt="嬉しそうに笑うウサ子のスタンプ" width="1032" height="516" loading="lazy" decoding="async"></button>
+                <button type="button" class="stamp-button" aria-label="スタンプ3をコピー"><img src="images/stamp/03_ウサ子.png" alt="涙ぐんだウサ子のスタンプ" width="1032" height="516" loading="lazy" decoding="async"></button>
+                <button type="button" class="stamp-button" aria-label="スタンプ4をコピー"><img src="images/stamp/04_ウサ子.png" alt="むっと怒ったウサ子のスタンプ" width="1032" height="516" loading="lazy" decoding="async"></button>
+              </div>
+            </section>
+            <p class="status stamp-status" id="stamp-status" role="status" aria-live="polite"></p>
+            <button type="button" id="stamp-retry" class="text-button" hidden>スタンプをもう一度読み込む</button>
+          </div>
+        </details>
+      </section>
+
+      <div class="input-panel">
+        <label class="field-title" for="topic">文章を書く</label>
+        <textarea id="topic" rows="3" aria-describedby="input-hint counter input-error" placeholder="カードにのせたい言葉を書いてね" spellcheck="false">最近、夢中に
+なっていることは？</textarea>
+        <div class="input-meta"><span id="input-hint">200文字・10行まで</span><span id="counter">0 / 200</span></div>
+        <p id="input-error" class="input-error" aria-live="polite"></p>
+        <div class="preset-actions" role="group" aria-label="質問を選んで本文に入れる">
+          <button type="button" class="button secondary" data-preset="daily" aria-controls="topic"><img class="preset-icon" src="images/carrot.png" alt="" width="128" height="148">日常の質問</button>
+          <button type="button" class="button secondary" data-preset="seasonal" aria-controls="topic"><img class="preset-icon" src="images/season.png" alt="" width="128" height="128">季節の質問</button>
+        </div>
+        <p class="visually-hidden" id="preset-status" role="status" aria-live="polite"></p>
+
+        <fieldset class="background-field">
+          <legend class="field-title">背景を選ぶ</legend>
+          <div class="background-categories" role="group" aria-label="背景のカテゴリ">
+            <button type="button" class="background-category" data-category="default" aria-pressed="true" aria-controls="background-list">デフォルト</button>
+            <button type="button" class="background-category" data-category="simple" aria-pressed="false" aria-controls="background-list">シンプル</button>
+            <button type="button" class="background-category" data-category="theme" aria-pressed="false" aria-controls="background-list">テーマ</button>
+          </div>
+          <div class="background-list" id="background-list">
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="cloud" checked><span class="background-card"><canvas id="thumb-cloud" width="300" height="150" aria-hidden="true"></canvas><span>ひとやすみ</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="nap"><span class="background-card"><canvas id="thumb-nap" width="300" height="150" aria-hidden="true"></canvas><span>うたたね</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="reading"><span class="background-card"><canvas id="thumb-reading" width="300" height="150" aria-hidden="true"></canvas><span>読書日和</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="pinkCloud"><span class="background-card"><canvas id="thumb-pinkCloud" width="300" height="150" aria-hidden="true"></canvas><span>ほっとひと息</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="pinkNap"><span class="background-card"><canvas id="thumb-pinkNap" width="300" height="150" aria-hidden="true"></canvas><span>夢ごこち</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="pinkReading"><span class="background-card"><canvas id="thumb-pinkReading" width="300" height="150" aria-hidden="true"></canvas><span>物語の時間</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="grayCloud"><span class="background-card"><canvas id="thumb-grayCloud" width="300" height="150" aria-hidden="true"></canvas><span>静かな時間</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="grayNap"><span class="background-card"><canvas id="thumb-grayNap" width="300" height="150" aria-hidden="true"></canvas><span>まどろみ</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="default"><input type="radio" name="background" value="grayReading"><span class="background-card"><canvas id="thumb-grayReading" width="300" height="150" aria-hidden="true"></canvas><span>本とひと息</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="sakura"><span class="background-card"><canvas id="thumb-sakura" width="300" height="150" aria-hidden="true"></canvas><span>さくら便り</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="paper"><span class="background-card"><canvas id="thumb-paper" width="300" height="150" aria-hidden="true"></canvas><span>やさしい余白</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="sky"><span class="background-card"><canvas id="thumb-sky" width="300" height="150" aria-hidden="true"></canvas><span>そらいろ</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="stars"><span class="background-card"><canvas id="thumb-stars" width="300" height="150" aria-hidden="true"></canvas><span>星あかり</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="lemon"><span class="background-card"><canvas id="thumb-lemon" width="300" height="150" aria-hidden="true"></canvas><span>レモン日和</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="cafe"><span class="background-card"><canvas id="thumb-cafe" width="300" height="150" aria-hidden="true"></canvas><span>喫茶時間</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="flowers"><span class="background-card"><canvas id="thumb-flowers" width="300" height="150" aria-hidden="true"></canvas><span>小花の庭</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="sea"><span class="background-card"><canvas id="thumb-sea" width="300" height="150" aria-hidden="true"></canvas><span>海のしずく</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="simple"><input type="radio" name="background" value="letter"><span class="background-card"><canvas id="thumb-letter" width="300" height="150" aria-hidden="true"></canvas><span>ひとこと便り</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="colorfulChalk"><span class="background-card"><canvas id="thumb-colorfulChalk" width="300" height="150" aria-hidden="true"></canvas><span>シンプル黒板</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="softChalk"><span class="background-card"><canvas id="thumb-softChalk" width="300" height="150" aria-hidden="true"></canvas><span>キュート黒板</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="chalkboard"><span class="background-card"><canvas id="thumb-chalkboard" width="300" height="150" aria-hidden="true"></canvas><span>リアル黒板</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="japanese"><span class="background-card"><canvas id="thumb-japanese" width="300" height="150" aria-hidden="true"></canvas><span>春のたより</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="washiMaple"><span class="background-card"><canvas id="thumb-washiMaple" width="300" height="150" aria-hidden="true"></canvas><span>青もみじ</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="washiFlowers"><span class="background-card"><canvas id="thumb-washiFlowers" width="300" height="150" aria-hidden="true"></canvas><span>花あそび</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="landscape"><span class="background-card"><canvas id="thumb-landscape" width="300" height="150" aria-hidden="true"></canvas><span>朝の草原</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="sunsetSea"><span class="background-card"><canvas id="thumb-sunsetSea" width="300" height="150" aria-hidden="true"></canvas><span>夕なぎの海</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+            <label class="background-choice" data-category="theme"><input type="radio" name="background" value="sunlitForest"><span class="background-card"><canvas id="thumb-sunlitForest" width="300" height="150" aria-hidden="true"></canvas><span>木もれ日の森</span><span class="selected-mark" aria-hidden="true">✓</span></span></label>
+          </div>
+          <button type="button" id="more-backgrounds" class="button secondary more-backgrounds" aria-controls="background-list" hidden>もっと見る</button>
+        </fieldset>
+      </div>
+
+    </section>
+  </main>
+  <aside class="desktop-side desktop-side--right" aria-label="使い方">
+    <div class="side-content">
+      <section class="side-guide" aria-labelledby="side-guide-title">
+        <h2 id="side-guide-title">使い方</h2>
+        <ol class="steps">
+          <li><span class="step-number">1</span><span>カードにのせる文章を書く</span></li>
+          <li><span class="step-number">2</span><span>背景を選ぶ</span></li>
+          <li><span class="step-number">3</span><span>カードを保存するか、コピーしてSNSに貼り付ける</span></li>
+          <li><span class="step-number">4</span><span>気持ちスタンプを添える</span></li>
+        </ol>
+      </section>
+    </div>
+  </aside>
+  <details class="credits-panel" id="credits-panel">
+    <summary>クレジット</summary>
+    <div class="credits-content">
+      <dl class="credits-list">
+        <div>
+          <dt><a href="https://booth.pm/ja/items/8163071" target="_blank" rel="noopener noreferrer">あおぞらミルク</a></dt>
+          <dd>気持ちスタンプの文字に使用しています。</dd>
+        </div>
+        <div>
+          <dt><a href="https://fonts.google.com/specimen/Zen+Maru+Gothic" target="_blank" rel="noopener noreferrer">Zen Maru Gothic</a></dt>
+          <dd>サイトとカードの文字に使用しています。</dd>
+        </div>
+      </dl>
+      <p class="credits-thanks">素敵なフォントをありがとうございます。</p>
+    </div>
+  </details>
+  <footer class="site-footer">© satoppy</footer>
+</body>
+</html>

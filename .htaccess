@@ -1,0 +1,9 @@
+DirectoryIndex index.html
+Options -Indexes
+RewriteEngine On
+
+# Serve only application files; original backgrounds are stored outside public_html.
+RewriteRule ^(?:index\.html|main\.js|style\.css|api\.php|images/[a-zA-Z0-9-]+\.png|images/thumbnails/[a-zA-Z0-9]+\.png)$ - [L]
+RewriteRule ^$ - [L]
+RewriteRule ^images/stamp/0[1-4]_ウサ子\.png$ - [L]
+RewriteRule ^ - [F,L]
