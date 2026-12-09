@@ -140,35 +140,14 @@
     });
   }
 
-  // Only background IDs and preset IDs leave the browser. Typed text and PNGs stay local.
   const apiRequests = new Set();
-  async function loadProtectedBackground(kind) {
-    const controller = new AbortController();
-    apiRequests.add(controller);
-    const timeout = setTimeout(() => controller.abort(), 10000);
-    try {
-      const response = await fetch('api.php', {
-        method: 'POST', credentials: 'omit', cache: 'no-store', signal: controller.signal,
-        headers: { 'Content-Type': 'application/json', 'X-Odai-Request': 'content' },
-        body: JSON.stringify({ kind })
-      });
-      if (!response.ok) throw new Error('Background unavailable');
-      const blob = await response.blob();
-      if (blob.type !== 'image/png') throw new Error('Invalid background format');
-      return await new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(blob);
-        const image = new Image();
-        image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
-        image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Background decode failed')); };
-        image.src = url;
-      });
-    } finally { clearTimeout(timeout); apiRequests.delete(controller); }
-  }
   window.addEventListener('pagehide', () => apiRequests.forEach(controller => controller.abort()));
 
   function loadBackground(kind) {
     if (!backgroundPromises.has(kind)) {
-      const promise = withTimeout(loadProtectedBackground(kind), 10000, 'background').then((image) => {
+      const image = new Image();
+      image.src = 'images/backgrounds/' + kind + '.png';
+      const promise = withTimeout(image.decode(), 10000, 'background').then(() => {
         backgroundImages.set(kind, image);
         drawThumbnail(kind, image);
         return image;
