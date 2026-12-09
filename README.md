@@ -1,10 +1,10 @@
-# 文章カード (Text Card)
+# 文章カード (Bunsho Card)
 
 Turn a short message into an illustrated card. Write your own text or pick a Japanese question, choose from 27 backgrounds, then copy the card or save it as a PNG.
 
-[Try Text Card](https://card.satoppy.com/)
+[Try Bunsho Card](https://card.satoppy.com/)
 
-![Text Card with a cloud-shaped text area and a small ghost character.](images/ogp.png)
+![Bunsho Card with a cloud-shaped text area and a small ghost character.](images/ogp.png)
 
 ## How to use
 
